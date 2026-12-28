@@ -1,9 +1,10 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { gsap, useGSAP, reducedMotion } from '../../lib/gsap'
 import Button from '../ui/Button'
 
 export default function Hero({ play }) {
   const root = useRef(null)
+  const [mediaReady, setMediaReady] = useState(false)
 
   useGSAP(
     () => {
@@ -26,15 +27,24 @@ export default function Hero({ play }) {
       <div data-art className="absolute inset-0 h-full w-full">
         <video
           src="/video/window-cleaning-hero.mp4"
+          poster="/images/window-cleaning-facade.png"
           autoPlay
           muted
           loop
           playsInline
           preload="metadata"
+          onLoadedData={() => setMediaReady(true)}
+          onCanPlay={() => setMediaReady(true)}
+          onError={() => setMediaReady(true)}
           aria-hidden="true"
           className="h-full w-full object-cover object-center"
         />
       </div>
+      {!mediaReady && (
+        <div role="status" aria-label="Loading home page image" className="pointer-events-none absolute inset-0 z-[2] flex items-center justify-center bg-ink/35">
+          <span aria-hidden="true" className="h-9 w-9 animate-spin rounded-full border-[3px] border-white/30 border-t-sun" />
+        </div>
+      )}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-ink/45" />
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-48 bg-gradient-to-t from-foam via-foam/55 to-transparent sm:h-64" />
       <div className="relative z-10 w-full min-w-0">
