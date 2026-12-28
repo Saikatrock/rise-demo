@@ -1,6 +1,7 @@
 import { useState } from 'react'
+import ImageLoader from '../ui/ImageLoader'
 
-export default function IntroWindow({ night, eyebrow, title, onSelect }) {
+export default function IntroWindow({ night, eyebrow, title, onSelect, onImageReady }) {
   const [imageLoaded, setImageLoaded] = useState(false)
 
   return (
@@ -10,16 +11,16 @@ export default function IntroWindow({ night, eyebrow, title, onSelect }) {
       className="group relative flex min-h-[50svh] w-full min-w-0 flex-1 cursor-pointer items-center justify-center overflow-hidden text-center focus-visible:outline-4 focus-visible:outline-sun md:min-h-0 md:w-1/2"
     >
       {!imageLoaded && (
-        <span role="status" aria-label={`Loading ${title} image`} className="pointer-events-none absolute inset-0 z-[1] flex items-center justify-center bg-[#1A1A1A]">
-          <span aria-hidden="true" className="h-8 w-8 animate-spin rounded-full border-[3px] border-white/30 border-t-sun" />
+        <span className="pointer-events-none absolute inset-0 z-[1] flex items-center justify-center bg-[#1A1A1A]">
+          <ImageLoader label={`Loading ${title} image`} />
         </span>
       )}
       <img
         src={night ? '/images/snowy-christmas-lights.png' : '/images/window-cleaning-facade.png'}
         alt=""
         aria-hidden="true"
-        onLoad={() => setImageLoaded(true)}
-        onError={() => setImageLoaded(true)}
+        onLoad={() => { setImageLoaded(true); onImageReady?.() }}
+        onError={() => { setImageLoaded(true); onImageReady?.() }}
         className={`absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110 group-focus-visible:scale-110 ${night ? 'object-[68%_center] md:object-center' : 'object-[64%_center] md:object-center'}`}
       />
       <span aria-hidden="true" className="pointer-events-none absolute inset-0 transition-opacity duration-500 group-hover:opacity-75 group-focus-visible:opacity-75" style={{ backgroundColor: 'rgba(0, 0, 0, 0.16)', backgroundImage: night ? 'linear-gradient(270deg, rgba(5, 12, 24, 0.86) 0%, rgba(11, 32, 56, 0.48) 42%, rgba(11, 32, 56, 0.28) 100%)' : 'linear-gradient(90deg, rgba(5, 12, 24, 0.86) 0%, rgba(11, 32, 56, 0.48) 42%, rgba(11, 32, 56, 0.28) 100%)' }} />
