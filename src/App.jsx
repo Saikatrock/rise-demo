@@ -80,7 +80,7 @@ export default function App() {
     <>
       {intro && <Intro onDone={show} />}
       <div inert={intro}>
-        {view !== 'quote' && <Navbar
+        {!intro && view !== 'quote' && <Navbar
           view={['city', 'service', 'locations'].includes(view) ? 'windows' : view === 'blogArticle' ? 'blog' : view}
           onNavigate={show}
           onLogoClick={showIntro}
